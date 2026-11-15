@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ルール説明｜100ピタッ‼︎</title>
+<meta name="description" content="100ピタッ‼︎のあそびかた。チームで数字のお題を出しあい、全員の回答合計を100にピタッと近づけよう。ペナルティと勝敗の決めかた、出題のコツまで全部解説。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8467f72">
+<style>
+  .rl-back { display: inline-block; font-size: 13px; font-weight: 900; color: var(--mut); text-decoration: none; margin-top: 6px; }
+  .rl-hero { text-align: center; padding: 18px 0 4px; }
+  .rl-hero .logo-100 { font-size: 56px; text-shadow: 3px 3px 0 #FFD9A8; }
+  .rl-hero .logo-pita { font-size: 26px; }
+  .rl-title {
+    font-family: "Dela Gothic One", sans-serif; font-weight: 400;
+    font-size: 21px; margin-top: 10px;
+  }
+  .rl-sec {
+    font-family: "Dela Gothic One", sans-serif; font-weight: 400;
+    font-size: 16px; margin: 26px 4px 2px; display: flex; align-items: center; gap: 8px;
+  }
+  .rl-sum { display: flex; flex-direction: column; gap: 10px; }
+  .rl-sum-row { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
+  .rl-sum-row .em { font-size: 22px; line-height: 1.3; }
+  .rl-step { display: flex; gap: 12px; padding: 12px 0; border-bottom: 2px dashed var(--line); }
+  .rl-step:last-child { border-bottom: none; }
+  .rl-step-num {
+    font-family: "Dela Gothic One", sans-serif; font-weight: 400;
+    flex: none; width: 40px; height: 40px; border-radius: 14px;
+    background: var(--accent); color: #fff; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 0 var(--accent-dark);
+  }
+  .rl-step-t { font-weight: 900; font-size: 15.5px; }
+  .rl-step-d { font-size: 13.5px; color: #6B5540; margin-top: 2px; }
+  .rl-list { list-style: none; }
+  .rl-list li { padding: 7px 0 7px 26px; position: relative; font-weight: 700; border-bottom: 1px dashed var(--line); }
+  .rl-list li:last-child { border-bottom: none; }
+  .rl-list li::before { content: "✔"; position: absolute; left: 2px; color: var(--green); font-weight: 900; }
+  .rl-list li.ng::before { content: "✖"; color: var(--danger); }
+  .rl-pen-card {
+    background: #FFE9E6; border: 2px solid #F5B4A9; border-radius: 14px;
+    padding: 12px 14px; margin: 10px 0; font-weight: 700;
+  }
+  .rl-pen-head { display: flex; align-items: center; gap: 8px; font-weight: 900; color: var(--danger); font-size: 15.5px; }
+  .rl-pen-pts { margin-left: auto; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 20px; color: var(--danger); }
+  .rl-pen-d { font-size: 13px; margin-top: 4px; color: #8A4A3A; }
+  .rl-note {
+    background: var(--panel2); border-radius: 10px; padding: 8px 12px;
+    font-size: 12.5px; font-weight: 700; color: #8A6A3A; margin-top: 10px;
+  }
+  .rl-ex-q { font-weight: 900; margin-top: 12px; }
+  .rl-ex-row {
+    display: flex; align-items: center; gap: 8px; padding: 7px 0;
+    border-bottom: 1px dashed var(--line); font-weight: 700; font-size: 14px;
+  }
+  .rl-ex-row .nums { color: var(--mut); }
+  .rl-ex-row .sub { margin-left: auto; font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 17px; }
+  .rl-ex-total {
+    display: flex; align-items: baseline; gap: 10px; padding-top: 12px; font-weight: 900;
+  }
+  .rl-ex-total .big { font-family: "Dela Gothic One", sans-serif; font-weight: 400; font-size: 40px; color: var(--accent); }
+  .rl-table { width: 100%; border-collapse: collapse; font-size: 13px; font-weight: 700; }
+  .rl-table th { font-size: 11px; color: var(--mut); text-align: left; padding: 6px 4px; border-bottom: 2px solid var(--line); }
+  .rl-table td { padding: 7px 4px; border-bottom: 1px dashed var(--line); }
+  .rl-table tr:last-child td { border-bottom: none; }
+  .rl-table .avg { font-family: "Dela Gothic One", sans-serif; font-weight: 400; color: var(--accent); }
+  .rl-cta { margin-top: 26px; }
+  a.btn { text-decoration: none; text-align: center; }
+  .rl-pita {
+    text-align: center; font-family: "Dela Gothic One", sans-serif; font-weight: 400;
+    color: var(--accent); font-size: 18px; transform: rotate(-2deg); margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <a class="rl-back" href="index.html">← ゲームにもどる</a>
+
+  <div class="rl-hero">
+    <div class="logo"><span class="logo-100">100</span><span class="logo-pita">ピタッ‼︎</span></div>
+    <div class="rl-title">📖 ルールずかん</div>
+  </div>
+
+  <div class="rl-sec">⏱ 30秒でわかる100ピタッ</div>
+  <div class="panel rl-sum">
+    <div class="rl-sum-row"><span class="em">❓</span><span>チームごとに<b>「数字で答えられるお題」</b>を1つ出す（例：今月コンビニに行った回数は？）。考える人はチームの中から<b>ランダム</b>で選ばれる</span></div>
+    <div class="rl-sum-row"><span class="em">✍️</span><span>全員が<b>すべてのお題</b>に正直に回答する</span></div>
+    <div class="rl-sum-row"><span class="em">💯</span><span><b>チーム全員の回答の合計</b>がゴール（ふつうは100）にいちばん近いチームの勝ち！</span></div>
+    <div class="rl-note">👥 2〜4チーム × 1チーム2〜6人（全チーム同じ人数）で遊べるよ。ふつうは<b>1巡</b>で勝負。巡の数（1〜3）とゴールの数字（10〜999）は、ロビーでホストが変えられるよ。</div>
+  </div>
+
+  <div class="rl-sec">🔄 ゲームの流れ</div>
+  <div class="panel">
+    <div class="rl-step">
+      <div class="rl-step-num">1</div>
+      <div>
+        <div class="rl-step-t">出題フェーズ</div>
+        <div class="rl-step-d">チームの順番に、お題を1つずつ発表する。お題を考えるのは、チームの中から<b>ランダムで選ばれた1人</b>。その人の画面にだけ入力欄が出るよ（その人が切断中なら、同じチームの人が代わりに出せる）。</div>
+      </div>
+    </div>
+    <div class="rl-step">
+      <div class="rl-step-num">2</div>
+      <div>
+        <div class="rl-step-t">回答フェーズ</div>
+        <div class="rl-step-d">お題が全チームぶん出そろったら、全員が<b>全部のお題</b>にまとめて回答して送信。自分のチームが出したお題にも答えるよ。</div>
+      </div>
+    </div>
+    <div class="rl-step">
+      <div class="rl-step-num">3</div>
+      <div>
+        <div class="rl-step-t">結果発表</div>
+        <div class="rl-step-d">チームごとの合計・ペナルティ・ゴールとの差を、ビリのチームから順番に発表！ みんなの回答も全部公開されるよ（嘘してないかチェック！）。</div>
+      </div>
+    </div>
+    <div class="rl-note">🔁 2巡以上にしたときは、<b>全巡の合計</b>でゴールをねらうよ。たとえば3巡・ゴール100で1巡目の合計が33なら、残りの2巡であと67。途中の巡では「ゴールまであと○○」が出て、順位は最後の巡で決まる。巡が進むと出題の先頭チームが1つずつずれる（A→B→C、B→C→A、C→A→B）。</div>
+  </div>
+
+  <div class="rl-sec">✍️ 回答のルール</div>
+  <div class="panel">
+    <ul class="rl-list">
+      <li>回答は<b>整数</b>（0〜999）。「0」も「20以上」も入力できる</li>
+      <li>わからないお題は<b>感覚で</b>数字を入れてOK</li>
+      <li>送信は全問まとめて。<b>送信したら変更できない</b></li>
+      <li class="ng">嘘の数字はダメ！（結果発表で全員の回答が公開されるよ）</li>
+      <li class="ng">回答中のチーム内相談はダメ！</li>
+      <li class="ng">回答中に自分のチームの合計は見えない</li>
+    </ul>
+  </div>
+
+  <div class="rl-sec">⚠️ ペナルティ（ここが勝負のキモ！）</div>
+  <div class="panel">
+    <p style="font-weight:700;">お題ごとに、全員の回答をチェック。<b>出題したチーム</b>にペナルティが入るよ。</p>
+    <div class="rl-pen-card">
+      <div class="rl-pen-head">「0」がチーム数ぶん以上<span class="rl-pen-pts">+20</span></div>
+      <div class="rl-pen-d">例：3チーム戦なら、そのお題に「0」と答えた人が3人以上いたら、出題チームの合計に+20。</div>
+    </div>
+    <div class="rl-pen-card">
+      <div class="rl-pen-head">「20以上」がチーム数ぶん以上<span class="rl-pen-pts">+20</span></div>
+      <div class="rl-pen-d">「20以上」と答えた人がチーム数ぶん以上でも+20。<b>ちょうど20もカウント対象</b>だよ。</div>
+    </div>
+    <div class="rl-note">「0」と「20以上」は<b>別々に判定</b>されるから、1つのお題で最大+40！ ペナルティはそのチームの合計に足されるよ（ゴールの数字を変えても+20のまま）。<br>つまり…<b>みんなの回答が1〜19に収まりそうなお題</b>を出すのが安全ってこと！</div>
+  </div>
+
+  <div class="rl-sec">🏆 勝敗の決めかた</div>
+  <div class="panel">
+    <ul class="rl-list">
+      <li>チームの合計 =「チーム全員 × 全お題」の回答をぜんぶ足した数（＋ペナルティ）。ほかのチームの人の答えは入らない</li>
+      <li>1巡なら、その合計と<b>ゴールとの差</b>が小さい順に順位。同じ差なら同順位</li>
+      <li>2巡以上なら、<b>全巡の合計</b>とゴールとの差で順位が決まる</li>
+    </ul>
+    <div class="rl-pita">ゴールにぴったりなら…💯ピタッ‼︎</div>
+  </div>
+
+  <div class="rl-sec">🧮 計算してみよう（3チーム×4人の例）</div>
+  <div class="panel">
+    <p style="font-weight:700;">1巡・ゴール100のとき、Aチーム（4人）の結果：</p>
+    <div class="rl-ex-q">第1問「靴を何足持ってる？」</div>
+    <div class="rl-ex-row"><span class="nums">10・7・9・6</span><span class="sub">= 32</span></div>
+    <div class="rl-ex-q">第2問「今月外食した回数は？」</div>
+    <div class="rl-ex-row"><span class="nums">12・4・9・10</span><span class="sub">= 35</span></div>
+    <div class="rl-ex-q">第3問「週に何回コンビニに行く？」</div>
+    <div class="rl-ex-row"><span class="nums">8・5・11・7</span><span class="sub">= 31</span></div>
+    <div class="rl-ex-total"><span>合計</span><span class="big">98</span><span>→ 100との差は<b>2</b>！ 優勝級のピタり具合✨</span></div>
+    <div class="rl-note">⚠️ もしAチームが出したお題に「0」が3人集まっていたら、ここに+20されて118（差18）になっちゃう。出題の責任は重い…！</div>
+  </div>
+
+  <div class="rl-sec">🎯 1回答あたりの目安</div>
+  <div class="panel">
+    <p style="font-weight:700;">合計は「人数×お題数」ぶんの回答を足すから、構成によって1回答の目安が変わるよ（1巡・ゴール100のとき）。</p>
+    <table class="rl-table">
+      <tr><th>構成</th><th>1チームの回答数</th><th>1回答の平均目安</th></tr>
+      <tr><td>3チーム×4人</td><td>4人×3問 = 12</td><td class="avg">約8</td></tr>
+      <tr><td>3チーム×3人</td><td>3人×3問 = 9</td><td class="avg">約11</td></tr>
+      <tr><td>2チーム×4人</td><td>4人×2問 = 8</td><td class="avg">約13</td></tr>
+      <tr><td>4チーム×3人</td><td>3人×4問 = 12</td><td class="avg">約8</td></tr>
+      <tr><td>2チーム×2人</td><td>2人×2問 = 4</td><td class="avg">約25⚠️</td></tr>
+    </table>
+    <div class="rl-note">少人数ほど1回答を大きくする必要があって、「20以上」ペナルティとの綱わたりになるよ。スリル満点！<br>巡の数やゴールを変えたときの目安は「ゴール ÷（人数×お題の数×巡の数）」。ロビーとゲーム中の画面に自動で出るよ。</div>
+  </div>
+
+  <div class="rl-sec">💡 出題のコツ</div>
+  <div class="panel">
+    <ul class="rl-list">
+      <li>まずは安全に：「週に何回◯◯する？」「◯◯をいくつ持ってる？」など<b>1〜19に収まりやすい</b>お題</li>
+      <li>自分のチームの回答を<b>読めるお題</b>だと合計をコントロールしやすい（チームメイトのことをどれだけ知ってるかが試される！）</li>
+      <li>逆に「全員0になりそう」「全員20超えそう」なお題は自爆ペナルティコース</li>
+      <li>数字がハッキリ決まる聞きかたに：「だいたい何回？」より「<b>今月</b>何回？」</li>
+    </ul>
+  </div>
+
+  <div class="rl-sec">🛟 こまったときは</div>
+  <div class="panel">
+    <ul class="rl-list">
+      <li>とちゅうで切断しても、同じ端末で開き直すかトップから<b>同じ名前で入り直せば</b>復帰できる（席とチームは残ってるよ）</li>
+      <li>遅れてきた人はゲーム中でも<b>見学</b>で入室OK。「もういちど遊ぶ」で自動的にプレイヤーとして合流</li>
+      <li>回答が来ない人がいたら、ホストは<b>締め切り</b>や<b>退出</b>の操作ができる（未回答は集計外）</li>
+      <li>お題を考える番の人が切断したら、同じチームの人の画面に入力欄が出るので、代わりに出せる</li>
+      <li>ホストが切断しちゃったら、他のだれかが「ホストを引き継ぐ」を押せば進行できる</li>
+    </ul>
+  </div>
+
+  <div class="rl-cta">
+    <a href="index.html" class="btn accent big">🎮 あそびに行く！</a>
+  </div>
+  <div class="hint" style="margin-bottom:30px;">ルームコードか参加URLをもらった人も、トップ画面から入れるよ</div>
+
+</div>
+</body>
+</html>

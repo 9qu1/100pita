@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="cfio-endpoint" content="https://one00pita.nakamido.workers.dev">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100ピタッ‼︎｜チーム対抗・合計100を狙う数字パーティーゲーム</title>
+<meta name="description" content="チームごとに数字のお題を出して、全員の回答合計を100にピタッと近づけたチームの勝ち！2〜4チーム・スマホでそのまま遊べるパーティーゲーム。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css?v=8467f72">
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ ホーム ═══ -->
+  <section id="scr-home" class="screen">
+    <div class="home-hero">
+      <div class="logo"><span class="logo-100">100</span><span class="logo-pita">ピタッ‼︎</span></div>
+      <p class="tagline">みんなの回答、合計100をねらえ！<br>チーム対抗・数字のパーティーゲーム</p>
+    </div>
+    <div id="invite-banner" class="invite-banner hide"></div>
+    <div class="panel">
+      <label class="lbl" for="in-name">ニックネーム</label>
+      <input id="in-name" maxlength="10" placeholder="なまえ（10文字まで）" autocomplete="off">
+      <button id="btn-create" class="btn accent big">ルームをつくる</button>
+      <div class="or">── または ──</div>
+      <div class="join-row">
+        <input id="in-code" inputmode="numeric" maxlength="4" placeholder="4桁コード" autocomplete="off">
+        <button id="btn-join" class="btn blue">参加する</button>
+      </div>
+    </div>
+    <div class="howto panel">
+      <div class="howto-title">あそびかた</div>
+      <ol>
+        <li>チームごとに<b>「数字で答えられるお題」</b>を1つ出す（考える人はランダムで決まる）<br><span class="eg">例：今月コンビニに行った回数は？</span></li>
+        <li>全員が<b>すべてのお題</b>に正直に回答！（相談・嘘は禁止）</li>
+        <li>チーム全員の回答合計を<b>ゴール（ふつうは100）にピタッ</b>と近づけたチームの勝ち</li>
+        <li>「0」や「20以上」の回答がチーム数ぶん集まると、出したチームに<b>+20のペナルティ</b>！</li>
+      </ol>
+      <div class="howto-pts">👥 2〜4チーム × 2〜6人（同数）・ふつうは1巡で勝負！<br>巡の数とゴールの数字はロビーで変えられるよ</div>
+      <a href="rules.html" class="btn ghost rules-link">📖 くわしいルール説明を見る</a>
+    </div>
+  </section>
+
+  <!-- ═══ HUD（ゲーム中共通ヘッダー） ═══ -->
+  <header id="hud" class="hide">
+    <span id="hud-round">第1巡/3</span>
+    <span id="hud-phase" class="phase-chip">出題</span>
+    <span id="hud-team">あなた: -</span>
+  </header>
+  <div id="host-dc-bar" class="hide">
+    ⚠️ ホストが切断中…
+    <button id="btn-claimhost" class="btn mini">ホストを引き継ぐ</button>
+  </div>
+
+  <!-- ═══ ロビー ═══ -->
+  <section id="scr-lobby" class="screen hide">
+    <div class="lobby-code-box panel">
+      <div class="lbl">ルームコード</div>
+      <div id="lobby-code" class="lobby-code">0000</div>
+      <div id="lobby-url" class="lobby-url"></div>
+      <div class="url-btns">
+        <button id="btn-copyurl" class="btn blue">📋 参加URLをコピー</button>
+        <button id="btn-share" class="btn ghost hide">📤 共有</button>
+      </div>
+      <div class="small">URLを開くとコード入力済みで参加できるよ（コード入力でもOK）</div>
+    </div>
+    <div class="panel">
+      <div class="lbl">さんかしゃ <span id="lobby-count"></span></div>
+      <div id="lobby-players"></div>
+      <div id="lobby-team-hint" class="team-hint"></div>
+    </div>
+    <div id="lobby-host-tools" class="panel hide">
+      <div class="lbl">ランダムでチーム分け</div>
+      <div id="random-btns" class="random-row"></div>
+      <div class="small">プレイヤーの行のボタンで手動でも割り当てられるよ（👑=ホスト交代 / ✕=退出させる）</div>
+    </div>
+    <div id="lobby-settings" class="panel">
+      <div class="lbl">ゲームの設定<span id="set-owner" class="set-owner"></span></div>
+      <div class="set-row">
+        <span class="set-name">巡の数</span>
+        <div id="set-rounds" class="seg"></div>
+      </div>
+      <div class="set-row">
+        <span class="set-name">ゴール</span>
+        <div class="goal-edit">
+          <button id="goal-minus" class="goal-btn" aria-label="ゴールを10へらす">−</button>
+          <input id="set-target" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="ゴールの数字">
+          <button id="goal-plus" class="goal-btn" aria-label="ゴールを10ふやす">＋</button>
+        </div>
+      </div>
+      <div id="set-note" class="set-note"></div>
+    </div>
+    <button id="btn-start" class="btn accent big hide">ゲームスタート！</button>
+    <div id="lobby-hint" class="hint"></div>
+    <button id="btn-leave" class="btn ghost">ルームを出る</button>
+  </section>
+
+  <!-- ═══ 出題フェーズ ═══ -->
+  <section id="scr-question" class="screen hide">
+    <div id="q-progress" class="phase-title"></div>
+    <div id="q-goal" class="goal-line"></div>
+
+    <div id="q-ask" class="panel hide">
+      <div id="q-ask-title" class="lbl"></div>
+      <input id="in-qtext" maxlength="60" placeholder="例：今月コンビニに行った回数は？" autocomplete="off">
+      <label class="lbl unit-lbl" for="in-qunit">単位（あってもなくてもOK）</label>
+      <input id="in-qunit" maxlength="8" placeholder="例：回、人、個" autocomplete="off">
+      <button id="btn-qsubmit" class="btn accent big">お題を確定する</button>
+      <div id="q-ask-note" class="small"></div>
+    </div>
+
+    <div id="q-wait" class="panel hide">
+      <div id="q-wait-text" class="waiting-text"></div>
+      <div class="dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="panel">
+      <div class="lbl">確定したお題</div>
+      <div id="q-list"></div>
+    </div>
+  </section>
+
+  <!-- ═══ 回答フェーズ ═══ -->
+  <section id="scr-answer" class="screen hide">
+    <div class="phase-title">ぜんぶのお題に回答しよう！</div>
+    <div id="a-goal" class="goal-line"></div>
+
+    <div id="a-form">
+      <div class="notice">🤫 回答中はチーム内相談ダメ！ 嘘もダメ！ わからなければ感覚で数字を入れてね</div>
+      <div id="a-cards"></div>
+      <button id="btn-asubmit" class="btn accent big" disabled>回答を送信する</button>
+      <div class="small center">送信したらもう変更できないよ</div>
+    </div>
+
+    <div id="a-done" class="hide">
+      <div class="panel center">
+        <div class="done-mark">✅ 送信済み！</div>
+        <div id="a-progress" class="a-progress"></div>
+        <div id="a-pending" class="small"></div>
+      </div>
+      <div class="panel">
+        <div class="lbl">あなたの回答</div>
+        <div id="a-recap"></div>
+      </div>
+    </div>
+
+    <div id="a-spec" class="hide">
+      <div class="panel center">
+        <div class="spec-mark">👀 見学中</div>
+        <div id="a-spec-progress" class="a-progress"></div>
+        <div class="small">いまのゲームが終わったら、次から参加できるよ</div>
+      </div>
+      <div class="panel">
+        <div class="lbl">お題（いっしょに考えてみてね）</div>
+        <div id="a-spec-qs"></div>
+      </div>
+    </div>
+
+    <button id="btn-force" class="btn ghost hide">⏱ 回答を締め切る（ホスト）</button>
+    <div id="a-kicks" class="kick-list"></div>
+  </section>
+
+  <!-- ═══ 結果（巡） ═══ -->
+  <section id="scr-result" class="screen hide">
+    <div id="r-title" class="phase-title"></div>
+    <div id="r-goal" class="goal-line"></div>
+    <div id="r-cards"></div>
+    <div class="panel">
+      <div class="lbl">みんなの回答</div>
+      <div id="r-answers"></div>
+      <div id="r-missing" class="small"></div>
+    </div>
+    <div id="r-standings-panel" class="panel">
+      <div id="r-standings-lbl" class="lbl">ここまでの合計</div>
+      <div id="r-standings"></div>
+    </div>
+    <div id="r-spectators" class="small center"></div>
+    <button id="btn-next" class="btn accent big hide">次の巡へ →</button>
+    <div id="r-note" class="hint"></div>
+  </section>
+
+  <!-- ═══ 最終結果 ═══ -->
+  <section id="scr-final" class="screen hide">
+    <div class="final-hero">
+      <div class="final-label">🏆 ゆうしょう 🏆</div>
+      <div id="f-winner"></div>
+    </div>
+    <div class="panel">
+      <div id="f-lbl" class="lbl">最終成績</div>
+      <div id="f-standings"></div>
+    </div>
+    <div id="f-spectators" class="small center"></div>
+    <button id="btn-again" class="btn accent big hide">もういちど遊ぶ（チームそのまま・見学の人も入るよ）</button>
+    <button id="btn-home" class="btn ghost">ホームへ</button>
+  </section>
+
+  <div id="takeover" class="overlay hide">
+    <div class="overlay-box">
+      <div class="overlay-title">別のタブ・端末で開かれたよ</div>
+      <p>同じプレイヤーが別の画面から接続したので、この画面は待機中…<br>（タブを複製したときなどに起きるよ）</p>
+      <button id="btn-retake" class="btn accent">この画面で続ける</button>
+      <button id="btn-takeover-home" class="btn ghost">ホームへ</button>
+    </div>
+  </div>
+
+  <div id="net-bar" class="net-bar hide" role="status"><span class="net-spin"></span>通信が切れました。つなぎ直し中…</div>
+
+  <div id="toast" class="hide"></div>
+</div>
+<script src="socket.io/socket.io.js?v=8467f72"></script>
+<script src="client.js?v=8467f72"></script>
+</body>
+</html>
