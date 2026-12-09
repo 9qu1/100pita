@@ -238,6 +238,7 @@
 
   socket.on('state', (st) => {
     lastStateAt = Date.now();
+    if (S && S.phase === 'lobby' && st.phase !== 'lobby') window.kazoe?.('play'); // 遊ばれた回数
     netUp();
     S = st;
     render();

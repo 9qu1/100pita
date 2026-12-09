@@ -284,6 +284,11 @@
   io.Socket = Socket;
   io.protocol = 'cfio-1';
   io.connect = io;
+  // HTTP の API の前につける住所（本番の画面は通信の Worker・手元は ''＝同じ場所）: fetch(io.apiBase() + '/api/genres')
+  io.apiBase = function () {
+    var e = endpoint();
+    return root.location && e === root.location.origin ? '' : e;
+  };
 
   root.io = io;
   if (typeof module !== 'undefined' && module.exports) module.exports = { io: io, Socket: Socket };
